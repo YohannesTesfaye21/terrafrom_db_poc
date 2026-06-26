@@ -1,0 +1,18 @@
+-- Example RLS pattern for shared-mode tenant isolation (app-owned migration).
+-- Apply to business tables inside erp_shared / hr_shared / financial_shared.
+
+-- CREATE TABLE invoices (
+--     id          UUID PRIMARY KEY,
+--     tenant_id   UUID NOT NULL,
+--     amount      NUMERIC(18, 2) NOT NULL
+-- );
+--
+-- CREATE INDEX idx_invoices_tenant_id ON invoices(tenant_id);
+--
+-- ALTER TABLE invoices ENABLE ROW LEVEL SECURITY;
+--
+-- CREATE POLICY tenant_isolation ON invoices
+--     USING (tenant_id = current_setting('app.current_tenant_id', true)::uuid);
+--
+-- Per request (middleware):
+-- SET LOCAL app.current_tenant_id = '<tenant-uuid>';

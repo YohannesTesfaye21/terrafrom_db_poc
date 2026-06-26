@@ -1,0 +1,7 @@
+postgres_host             = "your-rds-endpoint.region.rds.amazonaws.com"
+postgres_port             = 5432
+postgres_admin_user       = "postgres"
+postgres_admin_password   = "changeme"
+postgres_sslmode          = "require"
+
+# database_owner_role = "erp_app"

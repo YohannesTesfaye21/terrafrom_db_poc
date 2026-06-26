@@ -1,0 +1,9 @@
+# Production tenant list — keep minimal until tenants are approved.
+
+tenants = {
+  # acme001 = {
+  #   code           = "ACME001"
+  #   domain         = "acme.example.com"
+  #   isolation_mode = "dedicated"
+  # }
+}
