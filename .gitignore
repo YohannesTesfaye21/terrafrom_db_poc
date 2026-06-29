@@ -1,0 +1,27 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+tenants.auto.tfvars.json
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Java / Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Local secrets
+.env
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.iml
+.cursor/

@@ -1,0 +1,14 @@
+# Copy to terraform.tfvars. Values match docker-compose.yml at repo root.
+# terraform.tfvars is gitignored.
+
+postgres_host             = "localhost"
+postgres_port             = 15432
+postgres_admin_user       = "postgres"
+postgres_admin_password   = "changeme"
+postgres_sslmode          = "disable"
+
+# Optional: role that should own created databases
+# database_owner_role = "erp_app"
+
+aws_region        = "us-east-1"
+aws_s3_endpoint   = "http://localhost:4566"

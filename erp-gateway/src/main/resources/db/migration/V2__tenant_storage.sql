@@ -1,0 +1,5 @@
+ALTER TABLE tenants
+    ADD COLUMN IF NOT EXISTS storage_bucket VARCHAR(255),
+    ADD COLUMN IF NOT EXISTS storage_prefix VARCHAR(255),
+    ADD COLUMN IF NOT EXISTS storage_region VARCHAR(32),
+    ADD COLUMN IF NOT EXISTS storage_endpoint VARCHAR(255);

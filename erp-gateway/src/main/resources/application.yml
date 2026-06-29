@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: erp-gateway
+  datasource:
+    url: jdbc:postgresql://localhost:15432/erp_gateway
+    username: postgres
+    password: changeme
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 18081
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  database:
+    host: localhost
+    port: 15432
+  multitenant:
+    migrate-on-startup: true
+    datasource:
+      url: jdbc:postgresql://localhost:15432/multitenant_shared
+      username: postgres
+      password: changeme
+      driver-class-name: org.postgresql.Driver
+
+terraform:
+  root-dir: ${TERRAFORM_ROOT:../terrafrom_dv}
+  env-dir: ${TERRAFORM_ENV_DIR:../terrafrom_dv/terraform/dev}
+  tenants-json: ${TERRAFORM_TENANTS_JSON:../terrafrom_dv/terraform/dev/tenants.auto.tfvars.json}
+  aws-endpoint-url: http://localhost:4566
+  aws-region: us-east-1
+  aws-access-key-id: test
+  aws-secret-access-key: test

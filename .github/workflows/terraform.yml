@@ -1,0 +1,35 @@
+name: Terraform
+
+on:
+  push:
+    branches: [main, dev]
+    paths:
+      - "terrafrom_dv/**"
+      - ".github/workflows/terraform.yml"
+  pull_request:
+    branches: [main, dev]
+    paths:
+      - "terrafrom_dv/**"
+      - ".github/workflows/terraform.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terrafrom_dv/terraform/dev
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+
+      - name: Format check
+        run: terraform fmt -check -recursive ../..
+
+      - name: Init (no backend)
+        run: terraform init -backend=false
+
+      - name: Validate
+        run: terraform validate

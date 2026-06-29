@@ -1,0 +1,22 @@
+{
+  "tenants": {
+    "cbe0001": {
+      "code": "CBE001",
+      "domain": "cbe.erp.local",
+      "isolation_mode": "dedicated",
+      "modules": ["erp", "hr", "finance", "inventory"]
+    },
+    "bos0002": {
+      "code": "BOS002",
+      "domain": "bos.erp.local",
+      "isolation_mode": "dedicated",
+      "modules": ["erp", "hr"]
+    },
+    "banks002": {
+      "code": "BANKS002",
+      "domain": "banks.erp.local",
+      "isolation_mode": "shared",
+      "modules": ["erp", "hr", "finance"]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+-- RLS pattern for shared-mode tenant isolation (app-owned migration).
+-- Applied by erp-gateway Flyway on multitenant_shared (see erp-gateway/db/migration/multitenant/).
+
+-- CREATE TABLE orders (
+--     id          UUID PRIMARY KEY,
+--     tenant_id   UUID NOT NULL,
+--     amount      NUMERIC(18, 2) NOT NULL
+-- );
+--
+-- ALTER TABLE orders ENABLE ROW LEVEL SECURITY;
+-- CREATE POLICY tenant_isolation ON orders
+--     USING (tenant_id = current_setting('app.current_tenant_id', true)::uuid);
+--
+-- Per request (middleware):
+-- SET LOCAL app.current_tenant_id = '<tenant-uuid>';

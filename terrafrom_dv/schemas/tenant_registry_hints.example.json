@@ -1,0 +1,47 @@
+{
+  "cbe0001": {
+    "tenant_key": "cbe0001",
+    "code": "CBE001",
+    "domain": "cbe.erp.local",
+    "isolation_mode": "dedicated",
+    "status": "provisioning",
+    "modules": ["erp", "hr", "finance", "inventory"],
+    "module_databases": {
+      "erp": "erp_tenant_cbe0001",
+      "hr": "hr_tenant_cbe0001",
+      "finance": "finance_tenant_cbe0001",
+      "inventory": "inventory_tenant_cbe0001"
+    },
+    "tenant_shared_db": "shared_tenant_cbe0001",
+    "multitenant_db": null,
+    "schema_name": null,
+    "db_host": "localhost",
+    "db_port": 15432,
+    "storage_bucket": "erp-tenant-cbe0001",
+    "storage_prefix": null,
+    "storage_region": "us-east-1",
+    "storage_endpoint": "http://localhost:4566"
+  },
+  "banks002": {
+    "tenant_key": "banks002",
+    "code": "BANKS002",
+    "domain": "banks.erp.local",
+    "isolation_mode": "shared",
+    "status": "provisioning",
+    "modules": ["erp", "hr", "finance"],
+    "module_databases": {
+      "erp": "multitenant_shared",
+      "hr": "multitenant_shared",
+      "finance": "multitenant_shared"
+    },
+    "tenant_shared_db": null,
+    "multitenant_db": "multitenant_shared",
+    "schema_name": "tenant_banks002",
+    "db_host": "localhost",
+    "db_port": 15432,
+    "storage_bucket": "erp-shared",
+    "storage_prefix": "tenant_banks002/",
+    "storage_region": "us-east-1",
+    "storage_endpoint": "http://localhost:4566"
+  }
+}

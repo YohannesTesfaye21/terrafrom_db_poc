@@ -1,0 +1,10 @@
+ALTER TABLE tenants
+    ALTER COLUMN gateway_db DROP NOT NULL,
+    ALTER COLUMN hr_db DROP NOT NULL,
+    ALTER COLUMN financial_db DROP NOT NULL;
+
+ALTER TABLE tenants
+    ADD COLUMN IF NOT EXISTS modules JSONB NOT NULL DEFAULT '[]'::jsonb,
+    ADD COLUMN IF NOT EXISTS module_databases JSONB,
+    ADD COLUMN IF NOT EXISTS tenant_shared_db VARCHAR(128),
+    ADD COLUMN IF NOT EXISTS multitenant_db VARCHAR(128);

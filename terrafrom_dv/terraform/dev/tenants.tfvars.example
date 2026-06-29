@@ -1,0 +1,16 @@
+# Copy to tenants.tfvars and extend as you onboard tenants.
+# Pass with: terraform plan -var-file=tenants.tfvars
+
+tenants = {
+  acme001 = {
+    code           = "ACME001"
+    domain         = "acme.erp.local"
+    isolation_mode = "dedicated"
+  }
+
+  banks002 = {
+    code           = "BANKS002"
+    domain         = "banks.erp.local"
+    isolation_mode = "shared"
+  }
+}
